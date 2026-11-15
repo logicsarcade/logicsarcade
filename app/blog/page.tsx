@@ -12,8 +12,22 @@ import BlogList from "./BlogList";
 export const revalidate = 300;
 
 export const metadata = {
-  title: "Blog — LogicsArcade",
-  description: "Tech insights, tutorials, and industry news from the LogicsArcade team.",
+  title: "Software Engineering & Startup Insights Blog | LogicsArcade",
+  description:
+    "Practical engineering guides, Shopify app tutorials, React Native architecture, and SaaS MVP insights for US founders and developers.",
+  keywords: [
+    "software engineering blog",
+    "shopify app development tutorial",
+    "saas mvp development guide",
+    "react native startup architecture",
+    "next.js performance optimization",
+  ],
+  openGraph: {
+    title: "Software Engineering & Startup Insights Blog | LogicsArcade",
+    description:
+      "Engineering guides, Shopify app tutorials, and SaaS MVP building insights for US founders.",
+    locale: "en_US",
+  },
 };
 
 export default async function BlogPage() {

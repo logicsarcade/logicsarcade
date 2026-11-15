@@ -25,7 +25,17 @@ export default async function Home() {
   return (
     <>
       <RealtimeSync tables={["projects"]} />
-      <JsonLd data={[webPageSchema({ name: "LogicsArcade — Scalable Web & Mobile Apps", description: "Web, mobile, Shopify, SaaS and AI development by LogicsArcade.", path: "/" }), servicesListSchema()]} />
+      <JsonLd
+        data={[
+          webPageSchema({
+            name: "LogicsArcade — Custom Web, Mobile & Shopify App Development Studio",
+            description:
+              "Full-stack software engineering studio building high-performance Next.js web applications, React Native mobile apps, custom Shopify apps, and scalable SaaS MVPs for US startups and brands.",
+            path: "/",
+          }),
+          servicesListSchema(),
+        ]}
+      />
       <Cursor />
       <ParticleCanvas />
       <Navbar />

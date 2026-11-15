@@ -10,9 +10,9 @@ export default function Services() {
     <section id="services" style={{ padding: "clamp(60px, 10vw, 120px) 0", position: "relative", zIndex: 1 }}>
       <div style={{ maxWidth: 1200, margin: "0 auto", padding: "0 clamp(16px, 5vw, 60px)" }}>
         <div ref={headerRef} className="reveal" style={{ marginBottom: "clamp(36px, 6vw, 64px)" }}>
-          <div style={{ fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: "var(--cyan)", marginBottom: 16, fontWeight: 500 }}>What We Build</div>
+          <div style={{ fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: "var(--cyan)", marginBottom: 16, fontWeight: 500 }}>What We Build • Software Engineering</div>
           <h2 style={{ fontFamily: "var(--font-sg), sans-serif", fontSize: "clamp(32px,3.5vw,52px)", fontWeight: 700, letterSpacing: "-1.5px", lineHeight: 1.1, color: "#fff" }}>
-            Full-stack <span style={{ color: "#fb923c" }}>expertise</span>,<br />zero guesswork
+            Full-stack <span style={{ color: "#fb923c" }}>engineering</span>,<br />built to scale
           </h2>
         </div>
 

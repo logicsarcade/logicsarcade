@@ -9,7 +9,7 @@ export default function CTA() {
     <section
       id="contact"
       style={{
-        padding: "clamp(60px, 8vw, 100px) 0",
+        padding: "clamp(45px, 8vw, 45px) 0",
         textAlign: "center",
         position: "relative",
         zIndex: 1,
@@ -68,9 +68,15 @@ export default function CTA() {
           <br />
           <span style={{ color: "#fb923c" }}>amazing</span> together
         </h2>
-        <p style={{ fontSize: 16, color: "var(--muted)", marginBottom: 48 }}>
-          Free 30-minute strategy call. No commitment, just clarity.
+        <p style={{ fontSize: 16, color: "var(--muted)", marginBottom: 32, maxWidth: 580, margin: "0 auto 32px", lineHeight: 1.65 }}>
+          Free 30-minute product architecture & scoping consultation. Transparent technical guidance, predictable milestone estimates, and dedicated sprint collaboration.
         </p>
+
+        <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 24, marginBottom: 40, fontSize: 13, color: "#d4d4d8" }}>
+          <span>✓ Dedicated Sprint Collaboration</span>
+          <span>✓ Mutual NDA & 100% Code Ownership</span>
+          <span>✓ Rapid 4–8 Week MVP Delivery</span>
+        </div>
         <div
           style={{
             display: "flex",

@@ -1,7 +1,7 @@
 "use client";
 import Globe from "./Globe";
 
-const PILLS = ["MERN Stack", "Next.js", "React Native", "Shopify", "AI Integrations", "SaaS"];
+const PILLS = ["Next.js", "React Native", "Shopify Apps", "SaaS MVPs", "AI Integrations", "Cloud DevOps"];
 
 export default function Hero() {
   return (
@@ -21,7 +21,7 @@ export default function Hero() {
       }} />
 
       {/* Content */}
-      <div style={{ maxWidth: 680, zIndex: 2, position: "relative" }}>
+      <div style={{ maxWidth: 875, zIndex: 2, position: "relative" }}>
         {/* Eyebrow */}
         <div style={{
           display: "inline-flex", alignItems: "center", gap: 10,
@@ -31,24 +31,24 @@ export default function Hero() {
           marginBottom: 32,
         }}>
           <span className="pulse-dot" style={{ width: 6, height: 6, background: "var(--cyan)", borderRadius: "50%", display: "inline-block" }} />
-          Pakistan&apos;s Leading Dev Studio
+          Full-Stack Software Engineering Studio
         </div>
 
         <h1 style={{
           fontFamily: "var(--font-sg), sans-serif", fontSize: "clamp(34px, 5.5vw, 72px)",
           fontWeight: 700, lineHeight: 1.05, letterSpacing: "-1.5px",
-          marginBottom: 24, color: "#fff",
+          marginBottom: 16, color: "#fff",
         }}>
           Building <span style={{ color: "var(--cyan)" }}>Scalable</span><br />
-          Web & Mobile<br />
-          <span style={{ color: "#fb923c" }}>Apps</span>
+          Web, Mobile &<br />
+          <span style={{ color: "#fb923c" }}>Shopify Apps</span>
         </h1>
 
         <p style={{ fontSize: 16, color: "var(--muted)", lineHeight: 1.7, marginBottom: 20 }}>
-          We turn ideas into production-ready products — from MVPs to enterprise-grade platforms.
+          The dedicated software development studio for startups, founders, and growing ecommerce brands. We build high-speed Next.js web applications, React Native apps, custom Shopify apps, and scalable SaaS MVPs.
         </p>
 
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 44 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 32 }}>
           {PILLS.map(p => (
             <span key={p} style={{
               background: "var(--glass)", border: "1px solid var(--glass-border)",
@@ -56,6 +56,19 @@ export default function Hero() {
               color: "var(--muted)", letterSpacing: "0.3px",
             }}>{p}</span>
           ))}
+        </div>
+
+        {/* Trust Highlights */}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 16, marginBottom: 20, fontSize: 13, color: "#d4d4d8" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <span style={{ color: "#ea580c" }}>✓</span> Dedicated Timezone Alignment
+          </span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <span style={{ color: "#ea580c" }}>✓</span> 4–8 Week MVP Turnaround
+          </span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+            <span style={{ color: "#ea580c" }}>✓</span> 100% IP Ownership & NDA
+          </span>
         </div>
 
         <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
@@ -69,7 +82,7 @@ export default function Hero() {
           }}
             onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 0 60px rgba(234,88,12,0.55)"; }}
             onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 0 40px rgba(234,88,12,0.35)"; }}>
-            📞 Book a Call
+            📞 Book a Strategy Call
           </a>
           <a href="#work" style={{
             display: "inline-flex", alignItems: "center", gap: 8,
@@ -78,7 +91,7 @@ export default function Hero() {
           }}
             onMouseEnter={e => e.currentTarget.style.color = "#fff"}
             onMouseLeave={e => e.currentTarget.style.color = "var(--text)"}>
-            View Our Work →
+            View Featured Work →
           </a>
         </div>
       </div>

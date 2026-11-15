@@ -18,12 +18,31 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const s = getService(slug);
   if (!s) return { title: "Service not found — LogicsArcade" };
   const url = `${SITE_URL}/services/${s.slug}`;
+  const metaTitle = `${s.name} Agency for Startups & Scaleups | LogicsArcade`;
   return {
-    title: `${s.name} — LogicsArcade`,
-    description: s.tagline + " " + s.overview[0].split(". ")[0] + ".",
-    keywords: [s.name, ...s.tech],
+    title: metaTitle,
+    description: `${s.desc} ${s.tagline}`,
+    keywords: [
+      s.name,
+      `${s.name.toLowerCase()} agency`,
+      `${s.name.toLowerCase()} company usa`,
+      "hire dedicated developers usa",
+      ...s.tech,
+    ],
     alternates: { canonical: url },
-    openGraph: { type: "website", url, title: `${s.name} — LogicsArcade`, description: s.tagline, siteName: "LogicsArcade" },
+    openGraph: {
+      type: "website",
+      url,
+      title: metaTitle,
+      description: s.desc,
+      siteName: "LogicsArcade",
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: metaTitle,
+      description: s.desc,
+    },
   };
 }
 
@@ -40,9 +59,22 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
 
   const jsonLd = [
     {
-      "@context": "https://schema.org", "@type": "Service",
-      name: s.name, description: s.tagline, url,
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: `${s.name} Development Services`,
+      serviceType: s.name,
+      description: s.desc,
+      url,
       provider: { "@type": "Organization", name: "LogicsArcade", url: SITE_URL },
+      areaServed: [
+        { "@type": "Country", name: "United States" },
+        { "@type": "Country", name: "Canada" },
+      ],
+      offers: {
+        "@type": "Offer",
+        priceCurrency: "USD",
+        availability: "https://schema.org/InStock",
+      },
     },
     {
       "@context": "https://schema.org", "@type": "FAQPage",

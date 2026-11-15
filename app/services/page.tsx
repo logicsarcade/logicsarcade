@@ -11,15 +11,53 @@ import { SERVICES, PROCESS } from "@/lib/services";
 import { SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services — LogicsArcade",
-  description: "Web development, mobile apps, Shopify apps, SaaS, AI integrations, DevOps and SEO services from the LogicsArcade team.",
+  title: "Software Engineering & MVP Development Services for Startups | LogicsArcade",
+  description:
+    "Full-stack software engineering services for startups and scaling brands: Next.js web applications, React Native mobile apps, custom Shopify apps, and SaaS MVPs with agile sprint delivery.",
+  keywords: [
+    "software engineering services",
+    "mvp development services for startups",
+    "custom web development agency",
+    "react native app development company",
+    "custom shopify app development agency",
+    "hire dedicated development team",
+  ],
   alternates: { canonical: `${SITE_URL}/services` },
+  openGraph: {
+    type: "website",
+    url: `${SITE_URL}/services`,
+    title: "Software Engineering & MVP Development Services for Startups | LogicsArcade",
+    description:
+      "Full-stack software engineering services for startups and scaling brands: Next.js, React Native, Shopify apps, and SaaS MVPs.",
+    locale: "en_US",
+    siteName: "LogicsArcade",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Software Engineering & MVP Development Services | LogicsArcade",
+    description: "Next.js, React Native, Shopify apps, and SaaS MVP development for startups.",
+  },
 };
 
 export default function ServicesPage() {
   return (
     <>
-      <JsonLd data={[webPageSchema({ name: "Services — LogicsArcade", description: "Web development, mobile apps, Shopify apps, SaaS, AI integrations, DevOps and SEO services.", path: "/services", type: "CollectionPage" }), servicesListSchema(), breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])]} />
+      <JsonLd
+        data={[
+          webPageSchema({
+            name: "Software Engineering & MVP Development Services for Startups | LogicsArcade",
+            description:
+              "Full-stack software engineering services for startups and brands: Next.js web applications, React Native mobile apps, custom Shopify apps, and SaaS MVPs with agile sprint delivery.",
+            path: "/services",
+            type: "CollectionPage",
+          }),
+          servicesListSchema(),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ]}
+      />
       <Cursor />
       <ParticleCanvas />
       <Navbar />
@@ -31,12 +69,14 @@ export default function ServicesPage() {
             <span style={{ color: "#9090aa" }}>Services</span>
           </nav>
 
-          <div style={{ fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: "var(--cyan)", marginBottom: 16, fontWeight: 500 }}>What We Build</div>
-          <h1 style={{ fontFamily: "var(--font-sg), sans-serif", fontSize: "clamp(34px,5vw,60px)", fontWeight: 700, letterSpacing: "-2px", lineHeight: 1.08, color: "#fff", maxWidth: 760 }}>
-            Services built to help your business <span style={{ color: "#fb923c" }}>grow</span>
+          <div style={{ fontSize: 11, letterSpacing: 3, textTransform: "uppercase", color: "var(--cyan)", marginBottom: 16, fontWeight: 500 }}>
+            Engineering Services • Full-Stack Development
+          </div>
+          <h1 style={{ fontFamily: "var(--font-sg), sans-serif", fontSize: "clamp(34px,5vw,60px)", fontWeight: 700, letterSpacing: "-2px", lineHeight: 1.08, color: "#fff", maxWidth: 780 }}>
+            Full-stack development & MVP services for <span style={{ color: "#fb923c" }}>startups & brands</span>
           </h1>
-          <p style={{ color: "var(--muted)", fontSize: 17, lineHeight: 1.7, maxWidth: 620, marginTop: 20 }}>
-            From the first idea to launch and beyond, our team covers design, development, cloud, and search visibility, so you can work with one partner for the whole journey.
+          <p style={{ color: "var(--muted)", fontSize: 17, lineHeight: 1.7, maxWidth: 640, marginTop: 20 }}>
+            From initial concept to launch and scale, our engineering team covers custom Next.js web applications, React Native mobile apps, Shopify private apps, and cloud infrastructure with dedicated sprint collaboration.
           </p>
 
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: 20, marginTop: 56 }}>

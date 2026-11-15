@@ -7,16 +7,45 @@ const CTX = "https://schema.org";
 export function organizationSchema() {
   return {
     "@context": CTX,
-    "@type": "Organization",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": `${SITE_URL}/#organization`,
     name: "LogicsArcade",
+    alternateName: "LogicsArcade Software Studio",
     url: SITE_URL,
     logo: `${SITE_URL}${logo.src}`,
     email: "info@logicsarcade.com",
+    description:
+      "Full-stack software engineering studio building custom Next.js web applications, React Native mobile apps, Shopify apps, and SaaS MVPs for US startups, founders, and growing brands with US timezone alignment.",
+    areaServed: [
+      { "@type": "Country", name: "United States" },
+      { "@type": "Country", name: "Canada" },
+      { "@type": "Country", name: "United Kingdom" },
+      { "@type": "Country", name: "Global" },
+    ],
+    knowsAbout: [
+      "Custom Web Development",
+      "Next.js Development",
+      "React Native Mobile App Development",
+      "Shopify App Development",
+      "Shopify Plus Customization",
+      "SaaS MVP Development",
+      "Full-Stack Software Engineering",
+      "AI Integrations & LLM Workflows",
+      "DevOps & AWS Cloud Infrastructure",
+      "Technical SEO & Core Web Vitals",
+    ],
+    priceRange: "$$",
     sameAs: [
       "https://facebook.com/logicsarcade",
       "https://www.linkedin.com/company/logicsarcade",
     ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales & strategy",
+      email: "info@logicsarcade.com",
+      availableLanguage: ["English"],
+      areaServed: ["US", "CA", "GB"],
+    },
   };
 }
 
@@ -27,8 +56,9 @@ export function websiteSchema() {
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
     name: "LogicsArcade",
+    description: "Custom software engineering, Next.js web apps, React Native mobile apps, and Shopify app development for US startups.",
     publisher: { "@id": `${SITE_URL}/#organization` },
-    inLanguage: "en",
+    inLanguage: "en-US",
   };
 }
 
@@ -60,7 +90,7 @@ export function webPageSchema(opts: {
     description: opts.description,
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
-    inLanguage: "en",
+    inLanguage: "en-US",
   };
 }
 

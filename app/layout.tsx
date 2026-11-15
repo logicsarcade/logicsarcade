@@ -15,6 +15,27 @@ const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  title: {
+    default: "LogicsArcade — Custom Web, Mobile & Shopify App Development Studio",
+    template: "%s | LogicsArcade",
+  },
+  description:
+    "Full-stack software engineering studio building high-performance Next.js web applications, React Native mobile apps, custom Shopify apps, and scalable SaaS MVPs for US startups, founders, and growing brands.",
+  keywords: [
+    "custom shopify app development agency",
+    "next.js web development agency",
+    "react native app development company for startups",
+    "saas mvp development services",
+    "mvp software development company",
+    "hire dedicated developers usa timezone",
+    "shopify plus custom development",
+    "full-stack react development agency",
+    "ai workflow automation integration",
+    "cross-platform mobile app developers",
+  ],
+  authors: [{ name: "LogicsArcade Engineering Team", url: SITE_URL }],
+  creator: "LogicsArcade",
+  publisher: "LogicsArcade",
   icons: {
     icon: [
       { url: favicon.src },
@@ -25,10 +46,32 @@ export const metadata: Metadata = {
     apple: appleIcon.src,
   },
   alternates: { canonical: "./" },
-  openGraph: { siteName: "LogicsArcade", type: "website" },
-  title: "LogicsArcade — Scalable Web & Mobile Apps",
-  description:
-    "Pakistan's leading software house. MERN, Next.js, React Native, Shopify, SaaS, AI Integrations.",
+  openGraph: {
+    siteName: "LogicsArcade",
+    type: "website",
+    locale: "en_US",
+    title: "LogicsArcade — Custom Web, Mobile & Shopify App Development Studio",
+    description:
+      "Full-stack software engineering studio building high-performance Next.js web apps, React Native mobile apps, custom Shopify apps, and scalable SaaS MVPs for US startups and founders.",
+    url: SITE_URL,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "LogicsArcade — Custom Web, Mobile & Shopify App Development Studio",
+    description:
+      "Custom software engineering for US startups: Next.js, React Native, Shopify apps, and scalable SaaS MVPs with US timezone alignment.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({
@@ -37,7 +80,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
+    <html lang="en-US" className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body>
         <GoogleAnalytics />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />

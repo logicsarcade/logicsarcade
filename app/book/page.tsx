@@ -9,8 +9,22 @@ import Cursor from "@/components/Cursor";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Book a Call — LogicsArcade",
-  description: "Schedule a free 30-minute strategy call with the LogicsArcade team.",
+  title: "Book a Free Product Strategy & Scoping Call | LogicsArcade",
+  description:
+    "Schedule a free 30-minute product architecture and scoping consultation with LogicsArcade. Get expert technical advice, rough budget estimates, and MVP timelines with dedicated sprint collaboration.",
+  keywords: [
+    "hire software developers call",
+    "mvp scoping consultation",
+    "software development quote",
+    "free technical consultation for startups",
+    "hire dedicated developers",
+  ],
+  openGraph: {
+    title: "Book a Free Product Strategy & Scoping Call | LogicsArcade",
+    description:
+      "Get expert technical advice, rough budget estimates, and MVP timelines with dedicated sprint collaboration.",
+    locale: "en_US",
+  },
 };
 
 export default async function BookPage() {
@@ -19,7 +33,21 @@ export default async function BookPage() {
   return (
     <>
       <RealtimeSync tables={["blocked_dates"]} />
-      <JsonLd data={[webPageSchema({ name: "Book a Call — LogicsArcade", description: "Schedule a free 30-minute strategy call with the LogicsArcade team.", path: "/book", type: "ContactPage" }), breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Book a Call", path: "/book" }])]} />
+      <JsonLd
+        data={[
+          webPageSchema({
+            name: "Book a Free Product Strategy & Scoping Call | LogicsArcade",
+            description:
+              "Schedule a free 30-minute product architecture and scoping consultation with LogicsArcade. Get expert technical advice, rough budget estimates, and MVP timelines with dedicated sprint collaboration.",
+            path: "/book",
+            type: "ContactPage",
+          }),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Book a Call", path: "/book" },
+          ]),
+        ]}
+      />
       <Cursor />
       <ParticleCanvas />
       <Navbar />
@@ -151,8 +179,8 @@ export default async function BookPage() {
               >
                 {[
                   { icon: "⚡", text: "Response within 2 hours" },
-                  { icon: "🔒", text: "NDA available on request" },
-                  { icon: "🌍", text: "Remote-friendly" },
+                  { icon: "🔒", text: "Mutual NDA & 100% IP ownership" },
+                  { icon: "🌍", text: "Global & remote-friendly" },
                 ].map((b) => (
                   <div
                     key={b.text}
