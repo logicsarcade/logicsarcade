@@ -89,7 +89,7 @@ export default function AdminSidebar({ email, children }: Props) {
   const getSectionTitle = () => {
     if (pathname.startsWith("/admin/projects")) return "Projects Management";
     if (pathname.startsWith("/admin/blog")) return "Blog Manager";
-    if (pathname === "/admin") return "Bookings Dashboard";
+    if (pathname === "/admin") return "Quotes Dashboard";
     return "Admin Portal";
   };
 

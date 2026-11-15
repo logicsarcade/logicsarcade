@@ -25,7 +25,7 @@ const PAGES: Entry[] = [
   { title: "Tech Stack", href: "/#stack", kind: "Section", desc: "Technologies we use", keywords: "tech stack technologies tools frameworks react node mongodb" },
   { title: "Contact", href: "/#contact", kind: "Section", desc: "Start a conversation with us", keywords: "contact reach touch email hire" },
   { title: "Blog", href: "/blog", kind: "Page", desc: "Tech insights, tutorials and news", keywords: "blog blogs articles posts news tutorials insights" },
-  { title: "Book a Call", href: "/book", kind: "Page", desc: "Schedule a free 30-minute strategy call", keywords: "book call consultation schedule meeting appointment booking strategy free" },
+  { title: "Get a Quote", href: "/quote", kind: "Page", desc: "Request a custom project quote & proposal", keywords: "get quote quote request proposal estimate cost price call consultation schedule meeting appointment booking strategy free" },
   { title: "Privacy Policy", href: "/privacy", kind: "Page", desc: "How we protect your information", keywords: "privacy policy data information protection legal" },
   { title: "Terms of Service", href: "/terms", kind: "Page", desc: "The terms for using our services", keywords: "terms conditions service legal agreement" },
 ];

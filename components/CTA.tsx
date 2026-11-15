@@ -69,7 +69,7 @@ export default function CTA() {
           <span style={{ color: "#fb923c" }}>amazing</span> together
         </h2>
         <p style={{ fontSize: 16, color: "var(--muted)", marginBottom: 32, maxWidth: 580, margin: "0 auto 32px", lineHeight: 1.65 }}>
-          Free 30-minute product architecture & scoping consultation. Transparent technical guidance, predictable milestone estimates, and dedicated sprint collaboration.
+          Free tailored proposal, project scoping, and transparent milestone estimates with dedicated sprint collaboration.
         </p>
 
         <div style={{ display: "flex", justifyContent: "center", flexWrap: "wrap", gap: 24, marginBottom: 40, fontSize: 13, color: "#d4d4d8" }}>
@@ -86,7 +86,7 @@ export default function CTA() {
           }}
         >
           <Link
-            href="/book"
+            href="/quote"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -111,7 +111,7 @@ export default function CTA() {
               e.currentTarget.style.boxShadow = "0 0 40px rgba(234,88,12,0.35)";
             }}
           >
-            📞 Book Free Call
+            💬 Get a Free Quote
           </Link>
           <Link
             href="#work"

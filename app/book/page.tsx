@@ -6,21 +6,23 @@ import BookingForm from "./BookingForm";
 import Navbar from "@/components/Navbar";
 import ParticleCanvas from "@/components/ParticleCanvas";
 import Cursor from "@/components/Cursor";
+import Footer from "@/components/Footer";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Book a Free Product Strategy & Scoping Call | LogicsArcade",
+  title: "Get a Free Project Quote | LogicsArcade",
   description:
-    "Schedule a free 30-minute product architecture and scoping consultation with LogicsArcade. Get expert technical advice, rough budget estimates, and MVP timelines with dedicated sprint collaboration.",
+    "Request a free, detailed project quote and architecture scoping consultation with LogicsArcade. Get expert technical advice, milestone estimates, and MVP timelines with dedicated sprint collaboration.",
   keywords: [
-    "hire software developers call",
-    "mvp scoping consultation",
     "software development quote",
-    "free technical consultation for startups",
-    "hire dedicated developers",
+    "get a software quote",
+    "web development price estimate",
+    "mobile app cost estimate",
+    "hire dedicated developers quote",
+    "mvp scoping proposal",
   ],
   openGraph: {
-    title: "Book a Free Product Strategy & Scoping Call | LogicsArcade",
+    title: "Get a Free Project Quote | LogicsArcade",
     description:
       "Get expert technical advice, rough budget estimates, and MVP timelines with dedicated sprint collaboration.",
     locale: "en_US",
@@ -36,15 +38,15 @@ export default async function BookPage() {
       <JsonLd
         data={[
           webPageSchema({
-            name: "Book a Free Product Strategy & Scoping Call | LogicsArcade",
+            name: "Get a Free Project Quote | LogicsArcade",
             description:
-              "Schedule a free 30-minute product architecture and scoping consultation with LogicsArcade. Get expert technical advice, rough budget estimates, and MVP timelines with dedicated sprint collaboration.",
+              "Request a free, detailed project quote and architecture scoping consultation with LogicsArcade. Get expert technical advice, milestone estimates, and MVP timelines with dedicated sprint collaboration.",
             path: "/book",
             type: "ContactPage",
           }),
           breadcrumbSchema([
             { name: "Home", path: "/" },
-            { name: "Book a Call", path: "/book" },
+            { name: "Get a Quote", path: "/book" },
           ]),
         ]}
       />
@@ -105,7 +107,7 @@ export default async function BookPage() {
               Home
             </Link>
             <span>›</span>
-            <span style={{ color: "var(--cyan)" }}>Book a Call</span>
+            <span style={{ color: "var(--cyan)" }}>Get a Quote</span>
           </div>
 
           <div className="book-split">
@@ -138,7 +140,7 @@ export default async function BookPage() {
                       animation: "pulse 2s infinite",
                     }}
                   />
-                  Free 30-Minute Call
+                  Free Project Quote
                 </div>
                 <h1
                   style={{
@@ -151,7 +153,7 @@ export default async function BookPage() {
                     marginBottom: 16,
                   }}
                 >
-                  Let&apos;s talk about
+                  Get a tailored quote for
                   <br />
                   <span style={{ color: "#fb923c" }}>your project</span>
                 </h1>
@@ -163,8 +165,9 @@ export default async function BookPage() {
                     lineHeight: 1.65,
                   }}
                 >
-                  Tell us what you&apos;re building. We&apos;ll come prepared
-                  with ideas, a rough scope, and honest advice — no sales pitch.
+                  Tell us what you&apos;re building. We&apos;ll prepare a
+                  comprehensive technical scope, transparent milestone pricing,
+                  and tailored recommendations — with zero obligation.
                 </p>
               </div>
 
@@ -215,6 +218,8 @@ export default async function BookPage() {
           </div>
         </div>
       </main>
+
+      <Footer />
     </>
   );
 }

@@ -6,6 +6,20 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [{ source: "/favicon.ico", destination: "/api/favicon" }];
   },
+  async redirects() {
+    return [
+      {
+        source: "/book",
+        destination: "/quote",
+        permanent: true,
+      },
+      {
+        source: "/book/confirmation",
+        destination: "/quote/confirmation",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

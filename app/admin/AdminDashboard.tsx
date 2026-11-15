@@ -43,11 +43,47 @@ const STATUS_CONFIG = {
   },
 };
 
-function fmt12h(t: string) {
-  const [h, m] = t.split(":").map(Number);
-  return `${h > 12 ? h - 12 : h || 12}:${String(m).padStart(2, "0")} ${h >= 12 ? "PM" : "AM"}`;
+function fmt12h(t?: string | null) {
+  if (!t || !t.includes(":") || t.toLowerCase().includes("flexible")) return "Email Quote";
+  const [hStr, mStr] = t.split(":");
+  const h = Number(hStr);
+  const m = Number(mStr);
+  if (isNaN(h) || isNaN(m)) return "Email Quote";
+  const ap = h >= 12 ? "PM" : "AM";
+  const h12 = h > 12 ? h - 12 : h === 0 ? 12 : h;
+  return `${h12}:${String(m).padStart(2, "0")} ${ap}`;
 }
+
+export function parseProjectDesc(raw?: string | null): {
+  cleanDesc: string;
+  attachedFile: { name: string; url: string } | null;
+} {
+  if (!raw) return { cleanDesc: "", attachedFile: null };
+
+  let clean = raw;
+  let file: { name: string; url: string } | null = null;
+
+  // 1. [Attachment: filename | url]
+  const m1 = clean.match(/\[Attachment:\s*([^|\]]+?)\s*\|\s*([^\]]+?)\s*\]/i);
+  if (m1) {
+    file = { name: m1[1].trim(), url: m1[2].trim() };
+    clean = clean.replace(m1[0], "").trim();
+  } else {
+    // 2. Direct /api/quote/files/ URL inside text
+    const m2 = clean.match(/(\/api\/quote\/files\/[^\s)\]]+)/i);
+    if (m2) {
+      const url = m2[1];
+      const name = decodeURIComponent(url.split("/").pop() || "attachment").replace(/^quote_\d+_/, "");
+      file = { name, url };
+      clean = clean.replace(/\[Attachment:\s*.*?\]/gi, "").replace(url, "").trim();
+    }
+  }
+
+  return { cleanDesc: clean, attachedFile: file };
+}
+
 function fmtDate(d: string) {
+  if (!d) return "—";
   return new Date(d + "T00:00:00").toLocaleDateString("en-US", {
     month: "short",
     day: "numeric",
@@ -111,6 +147,13 @@ function BookingModal({
     "completed",
   ];
 
+  // Extract attached file if any using robust parser
+  const { cleanDesc, attachedFile } = parseProjectDesc(booking.project_desc);
+  const isEmailOnly =
+    !booking.preferred_time ||
+    !booking.preferred_time.includes(":") ||
+    booking.preferred_time.toLowerCase().includes("flexible");
+
   return (
     <div
       style={{
@@ -165,7 +208,7 @@ function BookingModal({
                 marginBottom: 8,
               }}
             >
-              Booking Details
+              Quote Request Details
             </div>
             <h2
               style={{
@@ -206,14 +249,19 @@ function BookingModal({
             ["📧 Email", booking.email],
             ["📞 Phone", booking.phone ?? "—"],
             ["🏢 Company", booking.company ?? "—"],
-            ["📅 Date", fmtDate(booking.preferred_date)],
-            [
-              "⏰ Time",
-              `${fmt12h(booking.preferred_time)} (${booking.timezone})`,
-            ],
             ["💼 Service", SERVICE_LABELS[booking.service] ?? booking.service],
             ["💰 Budget", booking.budget],
             ["🗓️ Timeline", booking.timeline],
+            [
+              "📅 Walkthrough Date",
+              isEmailOnly ? "None (Email Quote Only)" : fmtDate(booking.preferred_date),
+            ],
+            [
+              "⏰ Preferred Slot",
+              isEmailOnly
+                ? "✉️ Direct Email Proposal"
+                : `${fmt12h(booking.preferred_time)} (${booking.timezone})`,
+            ],
           ].map(([label, value]) => (
             <div key={label}>
               <div style={{ fontSize: 11, color: "#6b6b8a", marginBottom: 4 }}>
@@ -223,6 +271,78 @@ function BookingModal({
             </div>
           ))}
         </div>
+
+        {/* Attached Document (if present) */}
+        {attachedFile && (
+          <div
+            style={{
+              marginBottom: 24,
+              padding: "16px 20px",
+              background: "linear-gradient(135deg, rgba(234,88,12,0.14), rgba(249,115,22,0.05))",
+              borderRadius: 14,
+              border: "1px solid rgba(234,88,12,0.4)",
+              boxShadow: "0 4px 20px rgba(234,88,12,0.15)",
+            }}
+          >
+            <div
+              style={{
+                fontSize: 11,
+                color: "var(--cyan)",
+                marginBottom: 10,
+                textTransform: "uppercase",
+                letterSpacing: 1.5,
+                fontWeight: 700,
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+              }}
+            >
+              <span>📎</span> Attached Specification Document
+            </div>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 12,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <span style={{ fontSize: 24 }}>📄</span>
+                <div>
+                  <div style={{ fontSize: 15, color: "#fff", fontWeight: 700 }}>
+                    {attachedFile.name}
+                  </div>
+                  <div style={{ fontSize: 11, color: "#9090aa" }}>
+                    Attached with this quote request
+                  </div>
+                </div>
+              </div>
+              <a
+                href={attachedFile.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  background: "linear-gradient(135deg, #ea580c 0%, #c2410c 100%)",
+                  color: "#fff",
+                  padding: "10px 22px",
+                  borderRadius: 100,
+                  fontSize: 13,
+                  fontWeight: 600,
+                  textDecoration: "none",
+                  boxShadow: "0 2px 14px rgba(234,88,12,0.45)",
+                  transition: "all 0.2s",
+                }}
+              >
+                <span>📥</span> Open / Download Attachment ↗
+              </a>
+            </div>
+          </div>
+        )}
 
         {/* Project desc */}
         <div
@@ -238,7 +358,7 @@ function BookingModal({
             📝 Project Description
           </div>
           <div style={{ fontSize: 14, color: "#ccc", lineHeight: 1.65 }}>
-            {booking.project_desc}
+            {cleanDesc}
           </div>
         </div>
 
@@ -269,7 +389,7 @@ function BookingModal({
               resize: "vertical",
               fontFamily: "Inter,sans-serif",
             }}
-            placeholder="Internal notes about this booking..."
+            placeholder="Internal notes about this quote request..."
           />
         </div>
 
@@ -328,7 +448,7 @@ function BookingModal({
         >
           <code style={{ fontSize: 11, color: "#333" }}>{booking.id}</code>
           <div suppressHydrationWarning style={{ fontSize: 11, color: "#444" }}>
-            Booked {new Date(booking.created_at).toLocaleString()}
+            Requested {new Date(booking.created_at).toLocaleString()}
           </div>
         </div>
       </div>
@@ -621,7 +741,7 @@ export default function AdminDashboard({
             color: "#fff",
           }}
         >
-          Booking Dashboard
+          Quotes Dashboard
         </h1>
       </div>
 
@@ -657,7 +777,7 @@ export default function AdminDashboard({
             }}
           >
             {t === "bookings"
-              ? `📋 Bookings (${bookings.length})`
+              ? `📋 Quote Requests (${bookings.length})`
               : "🚫 Blocked Dates"}
           </button>
         ))}
@@ -765,7 +885,7 @@ export default function AdminDashboard({
                   fontSize: 14,
                 }}
               >
-                No bookings match your filters.
+                No quote requests match your filters.
               </div>
             )}
 
@@ -804,9 +924,26 @@ export default function AdminDashboard({
                 >
                   <div>
                     <div
-                      style={{ fontSize: 14, fontWeight: 600, color: "#fff" }}
+                      style={{ fontSize: 14, fontWeight: 600, color: "#fff", display: "flex", alignItems: "center", gap: 8 }}
                     >
-                      {b.full_name}
+                      <span>{b.full_name}</span>
+                      {parseProjectDesc(b.project_desc).attachedFile && (
+                        <span
+                          title="Has attached document"
+                          style={{
+                            background: "rgba(234,88,12,0.15)",
+                            border: "1px solid rgba(234,88,12,0.35)",
+                            color: "var(--cyan)",
+                            fontSize: 10,
+                            fontWeight: 700,
+                            padding: "1px 6px",
+                            borderRadius: 4,
+                            letterSpacing: "0.5px",
+                          }}
+                        >
+                          📎 Doc
+                        </span>
+                      )}
                     </div>
                     <div style={{ fontSize: 12, color: "#6b6b8a" }}>
                       {b.email}
@@ -833,8 +970,28 @@ export default function AdminDashboard({
                     >
                       {isToday ? "🔔 Today" : fmtDate(b.preferred_date)}
                     </div>
-                    <div style={{ fontSize: 12, color: "#6b6b8a" }}>
-                      {fmt12h(b.preferred_time)}
+                    <div
+                      style={{
+                        fontSize: 12,
+                        color:
+                          !b.preferred_time ||
+                          !b.preferred_time.includes(":") ||
+                          b.preferred_time.toLowerCase().includes("flexible")
+                            ? "#fb923c"
+                            : "#6b6b8a",
+                        fontWeight:
+                          !b.preferred_time ||
+                          !b.preferred_time.includes(":") ||
+                          b.preferred_time.toLowerCase().includes("flexible")
+                            ? 500
+                            : 400,
+                      }}
+                    >
+                      {!b.preferred_time ||
+                      !b.preferred_time.includes(":") ||
+                      b.preferred_time.toLowerCase().includes("flexible")
+                        ? "✉️ Email Quote (No Call)"
+                        : fmt12h(b.preferred_time)}
                     </div>
                   </div>
                   <div style={{ fontSize: 13, color: "#ccc" }}>
@@ -879,7 +1036,7 @@ export default function AdminDashboard({
                 textAlign: "right",
               }}
             >
-              Showing {filtered.length} of {bookings.length} bookings
+              Showing {filtered.length} of {bookings.length} quote requests
             </div>
           )}
         </>

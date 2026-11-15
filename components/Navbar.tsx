@@ -82,7 +82,7 @@ export default function Navbar() {
         {/* Desktop Action Button */}
         <div className="nav-desktop-btn">
           <Link
-            href="/book"
+            href="/quote"
             style={{
               background: "var(--violet, #ea580c)",
               color: "#fff",
@@ -107,14 +107,14 @@ export default function Navbar() {
               e.currentTarget.style.boxShadow = "0 4px 20px rgba(234, 88, 12, 0.3)";
             }}
           >
-            Book a Call
+            Get a Quote
           </Link>
         </div>
 
         {/* Mobile Hamburger Button */}
         <div className="nav-mobile-btn">
           <Link
-            href="/book"
+            href="/quote"
             style={{
               background: "linear-gradient(135deg, #ea580c, #c2410c)",
               color: "#fff",
@@ -125,7 +125,7 @@ export default function Navbar() {
               textDecoration: "none",
             }}
           >
-            Book Call
+            Get a Quote
           </Link>
 
           <button
@@ -226,7 +226,7 @@ export default function Navbar() {
 
           <div style={{ marginTop: 24, paddingTop: 20, borderTop: "1px solid rgba(255, 255, 255, 0.08)" }}>
             <Link
-              href="/book"
+              href="/quote"
               onClick={() => setMobileOpen(false)}
               style={{
                 display: "block",
@@ -242,7 +242,7 @@ export default function Navbar() {
                 marginBottom: 16,
               }}
             >
-              📞 Book a 30-Min Strategy Call
+              💬 Get a Free Quote
             </Link>
 
             <div style={{ textAlign: "center", fontSize: 12, color: "#6b6b8a" }}>

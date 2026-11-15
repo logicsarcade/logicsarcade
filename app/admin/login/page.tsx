@@ -142,7 +142,7 @@ export default async function LoginPage({
                 lineHeight: 1.5,
               }}
             >
-              Sign in to manage bookings and availability.
+              Sign in to manage quotes, projects, and availability.
             </p>
 
             <LoginForm redirectTo={redirectTo} />

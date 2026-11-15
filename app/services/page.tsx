@@ -108,9 +108,9 @@ export default function ServicesPage() {
           }}>
             <h2 style={{ fontFamily: "var(--font-sg), sans-serif", fontSize: "clamp(26px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-1px", color: "#fff" }}>Not sure which service you need?</h2>
             <p style={{ color: "var(--muted)", fontSize: 16, margin: "14px auto 28px", maxWidth: 480, lineHeight: 1.7 }}>
-              Tell us about your idea on a free strategy call and we will suggest the best way forward.
+              Tell us about your project and we will prepare a tailored proposal and quote.
             </p>
-            <Link href="/book" className="svc-btn svc-btn-primary">Book a Free Call →</Link>
+            <Link href="/quote" className="svc-btn svc-btn-primary">Get a Quote →</Link>
           </div>
         </div>
       </main>

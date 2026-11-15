@@ -114,7 +114,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <h1 style={{ fontFamily: "var(--font-sg), sans-serif", fontSize: "clamp(34px,5vw,58px)", fontWeight: 700, letterSpacing: "-2px", lineHeight: 1.08, color: "#fff", maxWidth: 800 }}>{s.name}</h1>
           <p style={{ color: "var(--muted)", fontSize: 18, lineHeight: 1.7, maxWidth: 640, marginTop: 18 }}>{s.tagline}</p>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", marginTop: 32 }}>
-            <Link href="/book" className="svc-btn svc-btn-primary">Book a Free Call →</Link>
+            <Link href="/quote" className="svc-btn svc-btn-primary">Get a Quote →</Link>
             <Link href="/services" className="svc-btn svc-btn-ghost">All Services</Link>
           </div>
 
@@ -200,9 +200,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           }}>
             <h2 style={{ fontFamily: "var(--font-sg), sans-serif", fontSize: "clamp(26px,3.2vw,40px)", fontWeight: 700, letterSpacing: "-1px", color: "#fff" }}>Ready to talk about {s.name}?</h2>
             <p style={{ color: "var(--muted)", fontSize: 16, margin: "14px auto 28px", maxWidth: 480, lineHeight: 1.7 }}>
-              Book a free strategy call and tell us about your project.
+              Request a free quote and tell us about your project.
             </p>
-            <Link href="/book" className="svc-btn svc-btn-primary">Book a Free Call →</Link>
+            <Link href="/quote" className="svc-btn svc-btn-primary">Get a Quote →</Link>
           </div>
 
           {/* Other services */}

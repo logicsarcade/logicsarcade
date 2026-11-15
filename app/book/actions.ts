@@ -8,8 +8,18 @@ export type BookingFormState =
   | { status: "success"; bookingId: string }
   | { status: "error"; message: string };
 
+export interface QuoteAttachment {
+  name: string;
+  url: string;
+  size?: number;
+}
+
+export type QuoteInput = BookingInsert & {
+  attachment?: QuoteAttachment | null;
+};
+
 export async function createBooking(
-  formData: BookingInsert,
+  formData: QuoteInput,
 ): Promise<BookingFormState> {
   const supabase = createServerClient() as any;
 
@@ -19,51 +29,59 @@ export async function createBooking(
     return { status: "error", message: "Email is required." };
   if (!formData.project_desc?.trim())
     return { status: "error", message: "Project description is required." };
-  if (!formData.preferred_date)
-    return { status: "error", message: "Please choose a date." };
-  if (!formData.preferred_time)
-    return { status: "error", message: "Please choose a time slot." };
 
-  // Check blocked dates
-  const { data: blocked } = await supabase
-    .from("blocked_dates")
-    .select("blocked_date")
-    .eq("blocked_date", formData.preferred_date)
-    .maybeSingle();
+  const hasScheduledSlot = Boolean(formData.preferred_date && formData.preferred_time);
 
-  if (blocked)
-    return {
-      status: "error",
-      message: "That date is unavailable. Please choose another.",
-    };
+  if (hasScheduledSlot) {
+    // Check blocked dates
+    const { data: blocked } = await supabase
+      .from("blocked_dates")
+      .select("blocked_date")
+      .eq("blocked_date", formData.preferred_date)
+      .maybeSingle();
 
-  // Check duplicate slot
-  const { data: existing } = await supabase
-    .from("bookings")
-    .select("id")
-    .eq("preferred_date", formData.preferred_date)
-    .eq("preferred_time", formData.preferred_time)
-    .neq("status", "cancelled")
-    .maybeSingle();
+    if (blocked)
+      return {
+        status: "error",
+        message: "That date is unavailable for calls. Please choose another or skip the call.",
+      };
 
-  if (existing)
-    return {
-      status: "error",
-      message: "That time slot is already booked. Please choose another.",
-    };
+    // Check duplicate slot
+    const { data: existing } = await supabase
+      .from("bookings")
+      .select("id")
+      .eq("preferred_date", formData.preferred_date)
+      .eq("preferred_time", formData.preferred_time)
+      .neq("status", "cancelled")
+      .maybeSingle();
+
+    if (existing)
+      return {
+        status: "error",
+        message: "That time slot is already reserved. Please choose another or skip the call.",
+      };
+  }
+
+  // Format project description with attachment if uploaded
+  let enrichedDesc = formData.project_desc.trim();
+  if (formData.attachment?.url && !enrichedDesc.includes(formData.attachment.url)) {
+    enrichedDesc += `\n\n[Attachment: ${formData.attachment.name} | ${formData.attachment.url}]`;
+  }
+
+  const todayStr = new Date().toISOString().split("T")[0];
 
   const payload = {
-    full_name: formData.full_name,
-    email: formData.email,
-    phone: formData.phone ?? null,
-    company: formData.company ?? null,
-    service: formData.service,
-    budget: formData.budget,
-    timeline: formData.timeline,
-    project_desc: formData.project_desc,
-    preferred_date: formData.preferred_date,
-    preferred_time: formData.preferred_time,
-    timezone: formData.timezone,
+    full_name: formData.full_name.trim(),
+    email: formData.email.trim(),
+    phone: formData.phone?.trim() ?? null,
+    company: formData.company?.trim() ?? null,
+    service: formData.service || "other",
+    budget: formData.budget || "Not specified",
+    timeline: formData.timeline || "asap",
+    project_desc: enrichedDesc,
+    preferred_date: formData.preferred_date || todayStr,
+    preferred_time: formData.preferred_time || "Flexible (Email Quote)",
+    timezone: formData.timezone || "America/New_York",
     status: "pending" as const,
     admin_notes: null,
   };

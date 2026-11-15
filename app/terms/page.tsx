@@ -34,14 +34,14 @@ export default function TermsPage() {
       <p>The specific scope, deliverables, timeline, and pricing for each project are defined in separate project agreements or contracts signed between LogicsArcade and the client.</p>`,
     },
     {
-      title: "3. Consultation Calls & Bookings",
-      content: `<p>When you book a consultation call through our website:</p>
+      title: "3. Quotes & Consultations",
+      content: `<p>When you request a quote or consultation through our website:</p>
       <ul>
-        <li>Consultation calls are <strong>free of charge</strong> and are intended as a discovery session, not a commitment to engage our services.</li>
-        <li>We reserve the right to cancel or reschedule calls with reasonable notice.</li>
-        <li>Please be punctual — if you miss a scheduled call without notice, we may mark it as cancelled.</li>
-        <li>Information shared during consultation calls is treated confidentially and will not be disclosed to third parties without your consent.</li>
-        <li>Booking a call does not constitute a binding agreement for services.</li>
+        <li>Consultation and quote requests are <strong>free of charge</strong> and are intended as a discovery session, not a commitment to engage our services.</li>
+        <li>We reserve the right to cancel or reschedule consultation slots with reasonable notice.</li>
+        <li>Please be punctual — if you miss a scheduled slot without notice, we may mark it as cancelled.</li>
+        <li>Information shared in quote requests and consultation calls is treated confidentially and will not be disclosed to third parties without your consent.</li>
+        <li>Requesting a quote does not constitute a binding agreement for services.</li>
       </ul>`,
     },
     {
@@ -191,9 +191,9 @@ export default function TermsPage() {
               <div style={{ fontSize: 15, fontWeight: 600, color: "#fff", marginBottom: 4 }}>Questions about our terms?</div>
               <div style={{ fontSize: 13, color: "var(--muted)" }}>Get in touch — we&apos;re straightforward to work with.</div>
             </div>
-            <Link href="/book"
+            <Link href="/quote"
               style={{ display: "inline-flex", alignItems: "center", gap: 8, background: "linear-gradient(135deg,#ea580c,#c2410c)", color: "#fff", padding: "10px 24px", borderRadius: 100, fontSize: 14, fontWeight: 600, textDecoration: "none" }}>
-              Book a Call
+              Get a Quote
             </Link>
           </div>
 

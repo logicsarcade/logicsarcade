@@ -7,7 +7,7 @@ export interface AdminNavLink {
 }
 
 export const ADMIN_PRIMARY_LINKS: AdminNavLink[] = [
-  { label: "Bookings", href: "/admin", icon: "calendar" },
+  { label: "Quotes", href: "/admin", icon: "calendar" },
   { label: "Projects", href: "/admin/projects", icon: "briefcase" },
   { label: "Blog Manager", href: "/admin/blog", icon: "file-text" },
 ];

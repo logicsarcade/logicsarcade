@@ -4,7 +4,7 @@ import AdminDashboard from "./AdminDashboard";
 import Cursor from "@/components/Cursor";
 import ParticleCanvas from "@/components/ParticleCanvas";
 
-export const metadata = { title: "Admin — LogicsArcade Bookings" };
+export const metadata = { title: "Admin — LogicsArcade Quotes" };
 
 export default async function AdminPage() {
   const [bookings, blockedDates] = await Promise.all([

@@ -72,7 +72,7 @@ export default function Hero() {
         </div>
 
         <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
-          <a href="/book" style={{
+          <a href="/quote" style={{
             display: "inline-flex", alignItems: "center", gap: 8,
             background: "linear-gradient(135deg, #ea580c 0%, #c2410c 100%)",
             color: "#fff", padding: "14px 32px", borderRadius: 100,
@@ -82,7 +82,7 @@ export default function Hero() {
           }}
             onMouseEnter={e => { e.currentTarget.style.transform = "translateY(-2px)"; e.currentTarget.style.boxShadow = "0 0 60px rgba(234,88,12,0.55)"; }}
             onMouseLeave={e => { e.currentTarget.style.transform = "none"; e.currentTarget.style.boxShadow = "0 0 40px rgba(234,88,12,0.35)"; }}>
-            📞 Book a Strategy Call
+            💬 Get a Free Quote
           </a>
           <a href="#work" style={{
             display: "inline-flex", alignItems: "center", gap: 8,
