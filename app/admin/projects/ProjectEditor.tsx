@@ -207,7 +207,7 @@ export default function ProjectEditor({ project, onClose, onSaved }: Props) {
               onChange={e => set("link_url", e.target.value)}
               onFocus={foc}
               onBlur={blr}
-              placeholder="e.g. https://outbox.logicsarcade.com/ or https://minewords.com/"
+              placeholder="https://example.com"
               style={inp}
             />
             <div style={{ fontSize: 11, color: "#6b6b8a", marginTop: 4 }}>

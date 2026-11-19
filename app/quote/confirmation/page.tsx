@@ -174,8 +174,8 @@ export default async function ConfirmationPage({
                 !isEmailOnly ? { icon: "⏰", label: "Walkthrough Time", value: `${fmt12h(booking.preferred_time)} (${booking.timezone})` } : null,
               ].filter(Boolean).map(item => (
                 <div key={item!.label}>
-                  <div style={{ fontSize: 11, color: "#6b6b8a", marginBottom: 4, display: "flex", alignItems: "center", gap: 6 }}>
-                    <span>{item!.icon}</span> {item!.label}
+                  <div style={{ fontSize: 11, color: "#6b6b8a", marginBottom: 4, display: "flex", alignItems: "center", gap: 8 }}>
+                    <span style={{ width: 18, display: "inline-flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{item!.icon}</span> {item!.label}
                   </div>
                   <div style={{ fontSize: 14, color: "#fff", fontWeight: 500 }}>{item!.value}</div>
                 </div>

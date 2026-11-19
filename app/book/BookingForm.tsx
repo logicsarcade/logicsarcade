@@ -76,6 +76,61 @@ function CheckIcon() {
   );
 }
 
+function UserIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+      <circle cx="12" cy="7" r="4" />
+    </svg>
+  );
+}
+
+function WrenchIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+    </svg>
+  );
+}
+
+function DollarIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="12" y1="1" x2="12" y2="23" />
+      <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+    </svg>
+  );
+}
+
+function ClockIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
+
+function MailIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+      <polyline points="22,6 12,13 2,6" />
+    </svg>
+  );
+}
+
+function CalendarIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+      <line x1="16" y1="2" x2="16" y2="6" />
+      <line x1="8" y1="2" x2="8" y2="6" />
+      <line x1="3" y1="10" x2="21" y2="10" />
+    </svg>
+  );
+}
+
 // ─── Constants ───────────────────────────────────────────────
 const SERVICES = [
   { value: "web", label: "Web Development", Icon: WebIcon },
@@ -1190,8 +1245,9 @@ export default function BookingForm({
                 textAlign: "center",
               }}
             >
-              <div style={{ fontSize: 15, fontWeight: 600, color: "#fff", marginBottom: 6 }}>
-                ✉️ Email-Only Quote Selected
+              <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, fontSize: 15, fontWeight: 600, color: "#fff", marginBottom: 6 }}>
+                <span style={{ color: "var(--cyan)", display: "inline-flex", alignItems: "center" }}><MailIcon size={18} /></span>
+                Email-Only Quote Selected
               </div>
               <div style={{ fontSize: 13, color: "#888", maxWidth: 440, margin: "0 auto" }}>
                 We will analyze your project description and attached files, then email a detailed technical scope, timeline, and pricing breakdown directly to <strong style={{ color: "#fff" }}>{form.email || "your email"}</strong>.
@@ -1203,37 +1259,204 @@ export default function BookingForm({
           <div
             style={{
               marginTop: 32,
-              background: "rgba(234,88,12,0.06)",
-              border: "1px solid rgba(234,88,12,0.2)",
+              background: "rgba(234,88,12,0.05)",
+              border: "1px solid rgba(234,88,12,0.22)",
               borderRadius: 14,
-              padding: 20,
+              padding: "20px 24px",
             }}
           >
             <div
               style={{
-                fontSize: 12,
+                fontSize: 11,
                 color: "var(--cyan)",
                 letterSpacing: 2,
                 textTransform: "uppercase",
-                marginBottom: 12,
-                fontWeight: 600,
+                marginBottom: 16,
+                fontWeight: 700,
+                display: "flex",
+                alignItems: "center",
+                gap: 8,
               }}
             >
+              <span
+                style={{
+                  display: "inline-block",
+                  width: 6,
+                  height: 6,
+                  borderRadius: "50%",
+                  background: "var(--cyan)",
+                  boxShadow: "0 0 8px var(--cyan)",
+                }}
+              />
               Quote Request Summary
             </div>
-            <div style={{ fontSize: 14, color: "#fff", lineHeight: 2 }}>
-              <div>👤 <strong>Client:</strong> {form.full_name} ({form.email})</div>
-              <div>🛠️ <strong>Service:</strong> {SERVICES.find((s) => s.value === form.service)?.label || form.service}</div>
-              <div>💰 <strong>Budget:</strong> {form.budget} · ⏱️ <strong>Timeline:</strong> {form.timeline}</div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {/* Client */}
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <span
+                  style={{
+                    width: 24,
+                    height: 24,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--cyan)",
+                    flexShrink: 0,
+                  }}
+                >
+                  <UserIcon size={16} />
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", fontSize: 14, minWidth: 0 }}>
+                  <strong style={{ color: "#d4d4d8", minWidth: 84, fontWeight: 600, flexShrink: 0 }}>Client:</strong>
+                  <span style={{ color: "#fff" }}>
+                    {form.full_name}{" "}
+                    <span style={{ color: "#9090aa" }}>({form.email})</span>
+                  </span>
+                </div>
+              </div>
+
+              {/* Service */}
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <span
+                  style={{
+                    width: 24,
+                    height: 24,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--cyan)",
+                    flexShrink: 0,
+                  }}
+                >
+                  <WrenchIcon size={16} />
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", fontSize: 14, minWidth: 0 }}>
+                  <strong style={{ color: "#d4d4d8", minWidth: 84, fontWeight: 600, flexShrink: 0 }}>Service:</strong>
+                  <span style={{ color: "#fff" }}>
+                    {SERVICES.find((s) => s.value === form.service)?.label || form.service}
+                  </span>
+                </div>
+              </div>
+
+              {/* Budget */}
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <span
+                  style={{
+                    width: 24,
+                    height: 24,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--cyan)",
+                    flexShrink: 0,
+                  }}
+                >
+                  <DollarIcon size={16} />
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", fontSize: 14, minWidth: 0 }}>
+                  <strong style={{ color: "#d4d4d8", minWidth: 84, fontWeight: 600, flexShrink: 0 }}>Budget:</strong>
+                  <span style={{ color: "#fff" }}>
+                    {BUDGETS.find((b) => b.value === form.budget)?.label || form.budget}
+                  </span>
+                </div>
+              </div>
+
+              {/* Timeline */}
+              <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                <span
+                  style={{
+                    width: 24,
+                    height: 24,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    color: "var(--cyan)",
+                    flexShrink: 0,
+                  }}
+                >
+                  <ClockIcon size={16} />
+                </span>
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", fontSize: 14, minWidth: 0 }}>
+                  <strong style={{ color: "#d4d4d8", minWidth: 84, fontWeight: 600, flexShrink: 0 }}>Timeline:</strong>
+                  <span style={{ color: "#fff" }}>
+                    {TIMELINES.find((t) => t.value === form.timeline)?.label || form.timeline}
+                  </span>
+                </div>
+              </div>
+
+              {/* Attached Document */}
               {attachment && (
-                <div>📎 <strong>Attached:</strong> {attachment.name}</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <span
+                    style={{
+                      width: 24,
+                      height: 24,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "var(--cyan)",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <PaperclipIcon />
+                  </span>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", fontSize: 14, minWidth: 0 }}>
+                    <strong style={{ color: "#d4d4d8", minWidth: 84, fontWeight: 600, flexShrink: 0 }}>Attached:</strong>
+                    <span style={{ color: "var(--cyan)", fontWeight: 500 }}>
+                      {attachment.name}
+                    </span>
+                  </div>
+                </div>
               )}
+
+              {/* Delivery or Walkthrough Slot */}
               {wantCall && form.preferred_date && form.preferred_time ? (
-                <div>
-                  📅 <strong>Walkthrough Slot:</strong> {new Date(form.preferred_date + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} at {form.preferred_time} ({TIMEZONES.find(t => t.value === form.timezone)?.label || form.timezone})
+                <div style={{ display: "flex", alignItems: "flex-start", gap: 12 }}>
+                  <span
+                    style={{
+                      width: 24,
+                      height: 24,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "var(--cyan)",
+                      flexShrink: 0,
+                      marginTop: 1,
+                    }}
+                  >
+                    <CalendarIcon size={16} />
+                  </span>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "2px 8px", fontSize: 14, minWidth: 0 }}>
+                    <strong style={{ color: "#d4d4d8", minWidth: 84, fontWeight: 600, flexShrink: 0 }}>Walkthrough:</strong>
+                    <span style={{ color: "#fff" }}>
+                      {new Date(form.preferred_date + "T00:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })} at {form.preferred_time}{" "}
+                      <span style={{ color: "#9090aa" }}>({TIMEZONES.find((t) => t.value === form.timezone)?.label || form.timezone})</span>
+                    </span>
+                  </div>
                 </div>
               ) : (
-                <div>📨 <strong>Delivery:</strong> Digital Proposal & Quote via Email</div>
+                <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                  <span
+                    style={{
+                      width: 24,
+                      height: 24,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "var(--cyan)",
+                      flexShrink: 0,
+                    }}
+                  >
+                    <MailIcon size={16} />
+                  </span>
+                  <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "2px 8px", fontSize: 14, minWidth: 0 }}>
+                    <strong style={{ color: "#d4d4d8", minWidth: 84, fontWeight: 600, flexShrink: 0 }}>Delivery:</strong>
+                    <span style={{ color: "#fff" }}>
+                      Digital Proposal &amp; Quote via Email
+                    </span>
+                  </div>
+                </div>
               )}
             </div>
           </div>
