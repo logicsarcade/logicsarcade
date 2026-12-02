@@ -9,6 +9,7 @@ import appleIcon from "../icons/apple-touch-icon.png";
 import { organizationSchema, websiteSchema } from "@/lib/schema";
 import JsonLd from "@/components/JsonLd";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
+import WebMCPTools from "@/components/WebMCPTools";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-sg", display: "swap" });
 const inter = Inter({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-inter", display: "swap" });
@@ -83,6 +84,7 @@ export default function RootLayout({
     <html lang="en-US" className={`${spaceGrotesk.variable} ${inter.variable}`}>
       <body>
         <GoogleAnalytics />
+        <WebMCPTools />
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         {children}
       </body>

@@ -2,6 +2,8 @@ export interface Service {
   slug: string;
   icon: string;
   name: string;
+  startingPrice: string; // numeric USD string for Offer schema
+  priceDisplay: string;  // human-readable starting price
   tagline: string;       // one line under the title on the detail page
   desc: string;          // short text used on cards
   overview: string[];    // paragraphs
@@ -18,6 +20,8 @@ export const SERVICES: Service[] = [
     slug: "web-development",
     icon: "🌐",
     name: "Web Development",
+    startingPrice: "3000",
+    priceDisplay: "From $3,000",
     tagline: "Custom Next.js & full-stack web applications engineered for speed, conversions, and scale.",
     desc: "Custom Next.js web development agency for startups and brands. High-performance, production-ready React applications with dedicated timezone alignment.",
     overview: [
@@ -48,6 +52,8 @@ export const SERVICES: Service[] = [
     slug: "mobile-apps",
     icon: "📱",
     name: "Mobile Apps",
+    startingPrice: "5000",
+    priceDisplay: "From $5,000",
     tagline: "Cross-platform iOS and Android mobile app development for startups and brands.",
     desc: "React Native mobile app development company. Launch native iOS and Android apps with a single shared codebase, 60fps animations, and App Store approval.",
     overview: [
@@ -78,6 +84,8 @@ export const SERVICES: Service[] = [
     slug: "shopify-apps",
     icon: "🛍️",
     name: "Shopify Apps",
+    startingPrice: "2500",
+    priceDisplay: "From $2,500",
     tagline: "Custom Shopify app development, private apps, and Online Store 2.0 theme engineering.",
     desc: "Custom Shopify app development agency for brands and Shopify Plus merchants. Private apps, custom integrations, and public App Store SaaS products.",
     overview: [
@@ -108,6 +116,8 @@ export const SERVICES: Service[] = [
     slug: "saas-development",
     icon: "⚡",
     name: "SaaS Development",
+    startingPrice: "5000",
+    priceDisplay: "From $5,000",
     tagline: "SaaS MVP development services for startups, founders, and entrepreneurs.",
     desc: "SaaS MVP development agency. Rapidly validate and launch your subscription product in 4–8 weeks with multi-tenancy, Stripe billing, and scalable cloud architecture.",
     overview: [
@@ -138,6 +148,8 @@ export const SERVICES: Service[] = [
     slug: "ai-integrations",
     icon: "🤖",
     name: "AI Integrations",
+    startingPrice: "3500",
+    priceDisplay: "From $3,500",
     tagline: "Custom AI integrations, LLM workflows, and intelligent automation built for business ROI.",
     desc: "Integrate OpenAI, Claude, and custom vector search into your web and mobile applications. Automate business workflows with practical, hallucination-resistant AI.",
     overview: [
@@ -168,6 +180,8 @@ export const SERVICES: Service[] = [
     slug: "devops-cloud",
     icon: "🔒",
     name: "DevOps & Cloud",
+    startingPrice: "2000",
+    priceDisplay: "From $2,000",
     tagline: "Reliable AWS cloud architecture, CI/CD automation, and infrastructure management.",
     desc: "Cloud DevOps consulting for startups. AWS & Google Cloud infrastructure, automated Docker CI/CD pipelines, and 99.9% uptime architecture.",
     overview: [
@@ -198,6 +212,8 @@ export const SERVICES: Service[] = [
     slug: "seo",
     icon: "📈",
     name: "SEO Services",
+    startingPrice: "1500",
+    priceDisplay: "From $1,500",
     tagline: "Technical SEO, Core Web Vitals, and search architecture that drive high-intent organic traffic.",
     desc: "Technical SEO agency for Next.js, web apps, and ecommerce. Rank higher in Google search with Core Web Vitals optimization, schema markup, and content strategy.",
     overview: [

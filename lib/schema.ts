@@ -14,6 +14,15 @@ export function organizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}${logo.src}`,
     email: "info@logicsarcade.com",
+    telephone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+1-302-555-0194",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: process.env.NEXT_PUBLIC_CONTACT_STREET || "8 The Green, Suite A",
+      addressLocality: process.env.NEXT_PUBLIC_CONTACT_CITY || "Dover",
+      addressRegion: process.env.NEXT_PUBLIC_CONTACT_REGION || "DE",
+      postalCode: process.env.NEXT_PUBLIC_CONTACT_POSTAL || "19901",
+      addressCountry: "US",
+    },
     description:
       "Full-stack software engineering studio building custom Next.js web applications, React Native mobile apps, Shopify apps, and SaaS MVPs for US startups, founders, and growing brands with US timezone alignment.",
     areaServed: [
@@ -43,6 +52,7 @@ export function organizationSchema() {
       "@type": "ContactPoint",
       contactType: "sales & strategy",
       email: "info@logicsarcade.com",
+      telephone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "+1-302-555-0194",
       availableLanguage: ["English"],
       areaServed: ["US", "CA", "GB"],
     },
@@ -103,8 +113,20 @@ export function servicesListSchema() {
     itemListElement: SERVICES.map((s, i) => ({
       "@type": "ListItem",
       position: i + 1,
-      url: `${SITE_URL}/services/${s.slug}`,
-      name: s.name,
+      item: {
+        "@type": "Service",
+        name: s.name,
+        description: s.desc,
+        url: `${SITE_URL}/services/${s.slug}`,
+        provider: { "@id": `${SITE_URL}/#organization` },
+        offers: {
+          "@type": "Offer",
+          price: s.startingPrice,
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+          url: `${SITE_URL}/pricing`,
+        },
+      },
     })),
   };
 }
