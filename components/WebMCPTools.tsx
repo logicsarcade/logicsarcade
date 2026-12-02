@@ -79,7 +79,7 @@ export default function WebMCPTools() {
         const items = slug ? SERVICES.filter((s) => s.slug === slug) : SERVICES;
         return {
           currency: "USD",
-          pricingUrl: `${SITE_URL}/pricing`,
+          quoteUrl: `${SITE_URL}/quote`,
           services: items.map((s) => ({
             slug: s.slug,
             name: s.name,
@@ -125,7 +125,6 @@ export default function WebMCPTools() {
         email: "info@logicsarcade.com",
         contactUrl: `${SITE_URL}/contact`,
         quoteUrl: `${SITE_URL}/quote`,
-        pricingUrl: `${SITE_URL}/pricing`,
         privacyUrl: `${SITE_URL}/privacy`,
         termsUrl: `${SITE_URL}/terms`,
       }),

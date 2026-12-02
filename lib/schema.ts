@@ -124,7 +124,7 @@ export function servicesListSchema() {
           price: s.startingPrice,
           priceCurrency: "USD",
           availability: "https://schema.org/InStock",
-          url: `${SITE_URL}/pricing`,
+          url: `${SITE_URL}/quote?service=${s.slug}`,
         },
       },
     })),

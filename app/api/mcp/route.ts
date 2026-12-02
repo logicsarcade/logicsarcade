@@ -134,7 +134,6 @@ export async function POST(req: NextRequest) {
                     email: "info@logicsarcade.com",
                     quoteUrl: `${SITE_URL}/quote`,
                     contactUrl: `${SITE_URL}/contact`,
-                    pricingUrl: `${SITE_URL}/pricing`,
                   },
                   null,
                   2

@@ -1,8 +1,6 @@
 import JsonLd from "@/components/JsonLd";
 import { webPageSchema, breadcrumbSchema } from "@/lib/schema";
-import RealtimeSync from "@/components/RealtimeSync";
-import { getBlockedDates } from "@/app/book/actions";
-import BookingForm from "@/app/book/BookingForm";
+import ContactForm from "./ContactForm";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ParticleCanvas from "@/components/ParticleCanvas";
@@ -10,29 +8,26 @@ import Cursor from "@/components/Cursor";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Contact LogicsArcade | Request a Free Project Quote",
+  title: "Contact LogicsArcade",
   description:
-    "Contact LogicsArcade for custom web, mobile, Shopify, and SaaS engineering. Email info@logicsarcade.com or submit your project brief for a free quote within 2 hours.",
+    "Contact LogicsArcade for inquiries, partnerships, or support. Email info@logicsarcade.com or send us a message directly.",
   openGraph: {
-    title: "Contact LogicsArcade | Request a Free Project Quote",
+    title: "Contact LogicsArcade",
     description:
-      "Get in touch with LogicsArcade for custom software engineering, milestone estimates, and architecture scoping.",
+      "Get in touch with LogicsArcade for software engineering inquiries, partnerships, or general questions.",
     locale: "en_US",
   },
 };
 
-export default async function ContactPage() {
-  const blockedDates = await getBlockedDates();
-
+export default function ContactPage() {
   return (
     <>
-      <RealtimeSync tables={["blocked_dates"]} />
       <JsonLd
         data={[
           webPageSchema({
-            name: "Contact LogicsArcade | Request a Free Project Quote",
+            name: "Contact LogicsArcade",
             description:
-              "Contact LogicsArcade for custom web, mobile, Shopify, and SaaS engineering.",
+              "Contact LogicsArcade for inquiries, partnerships, or support.",
             path: "/contact",
             type: "ContactPage",
           }),
@@ -70,12 +65,12 @@ export default async function ContactPage() {
         />
         <div
           style={{
-            maxWidth: 820,
+            maxWidth: 760,
             margin: "0 auto",
             padding: "40px clamp(16px, 4vw, 40px) 0",
           }}
         >
-          <div style={{ marginBottom: 40 }}>
+          <div style={{ marginBottom: 36 }}>
             <Link
               href="/"
               style={{
@@ -113,18 +108,21 @@ export default async function ContactPage() {
                 marginBottom: 16,
               }}
             >
-              Contact <span style={{ color: "#fb923c" }}>LogicsArcade</span>
+              Get in <span style={{ color: "#fb923c" }}>touch</span>
             </h1>
-            <p style={{ fontSize: 16, color: "#9090aa", lineHeight: 1.6, marginBottom: 20 }}>
-              Reach us directly at{" "}
+            <p style={{ fontSize: 16, color: "#9090aa", lineHeight: 1.6, marginBottom: 12 }}>
+              Have a question or want to discuss an idea? Reach us at{" "}
               <a href="mailto:info@logicsarcade.com" style={{ color: "var(--cyan)", textDecoration: "none" }}>
                 info@logicsarcade.com
               </a>{" "}
-              or submit your project details below to receive a custom technical proposal and quote within 2 hours.
+              or send a message below. Looking for a detailed project estimate?{" "}
+              <Link href="/quote" style={{ color: "#fb923c", textDecoration: "none", fontWeight: 500 }}>
+                Request a quote →
+              </Link>
             </p>
           </div>
 
-          <BookingForm blockedDates={blockedDates} />
+          <ContactForm />
         </div>
       </main>
       <Footer />

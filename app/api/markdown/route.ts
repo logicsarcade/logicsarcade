@@ -40,7 +40,6 @@ ${processMd}
 
 ## Key Links
 
-- [Pricing](${SITE_URL}/pricing)
 - [Get a Quote](${SITE_URL}/quote)
 - [Contact](${SITE_URL}/contact)
 - [All Services](${SITE_URL}/services)
@@ -73,16 +72,9 @@ ${processMd}
     }
   }
 
-  if (path === "/pricing") {
-    const rows = SERVICES.map(
-      (s) => `| ${s.name} | ${s.priceDisplay} USD | ${SITE_URL}/quote?service=${s.slug} |`
-    ).join("\n");
-    return mdResponse(`# LogicsArcade Pricing\n\nTransparent starting prices in USD with milestone-based billing, mutual NDA, and 100% source code ownership.\n\n| Service | Starting Price | Quote |\n| --- | --- | --- |\n${rows}\n`);
-  }
-
   if (path === "/contact" || path === "/quote") {
     return mdResponse(`# Contact & Request a Quote — LogicsArcade\n\n- **Email:** info@logicsarcade.com\n- **Quote Form:** ${SITE_URL}/quote\n- **Contact Page:** ${SITE_URL}/contact\n\nSubmit your project scope, budget, timeline, and optional requirements document (PDF, DOCX, XLSX, PNG, ZIP) at ${SITE_URL}/quote to receive a technical proposal within 2 hours.\n`);
   }
 
-  return mdResponse(`# LogicsArcade\n\nRequested page: ${SITE_URL}${path}\n\n- [Home](${SITE_URL}/)\n- [Services](${SITE_URL}/services)\n- [Pricing](${SITE_URL}/pricing)\n- [Contact](${SITE_URL}/contact)\n- [llms.txt](${SITE_URL}/llms.txt)\n`);
+  return mdResponse(`# LogicsArcade\n\nRequested page: ${SITE_URL}${path}\n\n- [Home](${SITE_URL}/)\n- [Services](${SITE_URL}/services)\n- [Get a Quote](${SITE_URL}/quote)\n- [Contact](${SITE_URL}/contact)\n- [llms.txt](${SITE_URL}/llms.txt)\n`);
 }

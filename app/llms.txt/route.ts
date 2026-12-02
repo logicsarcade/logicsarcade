@@ -16,7 +16,6 @@ export function GET() {
 
 - [Home](${SITE_URL}/): Overview of LogicsArcade engineering capabilities, featured portfolio work, and process.
 - [Services](${SITE_URL}/services): Full catalog of software engineering services.
-- [Pricing](${SITE_URL}/pricing): Transparent starting prices in USD and milestone-based engagement models.
 - [Get a Quote](${SITE_URL}/quote): Interactive project scoping & quote request form with file attachment support.
 - [Contact](${SITE_URL}/contact): Direct email, contact channels, and project inquiry form.
 - [Blog](${SITE_URL}/blog): Technical guides on Next.js, Shopify app development, React Native, and SaaS MVPs.
